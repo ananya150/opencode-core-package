@@ -1,3 +1,4 @@
+import "zod-openapi/extend"
 import { z, type ZodSchema } from "zod"
 // import { Log } from "./log"
 
