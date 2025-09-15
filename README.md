@@ -142,6 +142,10 @@ Tip: You can define agents/commands via Markdown files in `.opencode/agent/*.md`
 - Model SDKs auto-install into `~/.cache/opencode` when needed.
 - Ensure your API key matches the provider and you’re using a valid `provider/model` pair.
 
+## Architecture
+
+See `docs/ARCHITECTURE.md` for a deep dive into message flow, context building, tool execution, permissions, storage, and server/TUI integration.
+
 ## License
 
 Open source under the project’s repository terms.
