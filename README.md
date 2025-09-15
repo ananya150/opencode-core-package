@@ -53,6 +53,28 @@ bun scripts/run-agent.ts -a build -m google/gemini-2.5-pro --message "Add CI sta
 
 The script prints both text replies and completed tool outputs (e.g. file listings, command output). If there’s no textual reply, you’ll still see tool results.
 
+## Interactive Chat (multi‑turn)
+
+Use the interactive script to keep chatting in the same session.
+
+```bash
+# Start a new chat session inside a project
+export OPENAI_API_KEY=sk-...
+bun scripts/chat-agent.ts --cwd /path/to/project -m openai/gpt-4o-mini
+
+# Continue an existing session
+bun scripts/chat-agent.ts --session SES_xxx
+
+# Optional: choose agent (defaults to build)
+bun scripts/chat-agent.ts -a build -m google/gemini-2.5-pro --cwd /path/to/project
+```
+
+- Commands while chatting:
+  - `/session`: print the current session id
+  - `/exit`: quit the chat
+- Prints assistant text and completed tool outputs each turn.
+- Session history and context are preserved across turns.
+
 ## Where to put API keys
 
 Fastest is environment variables before each run:
