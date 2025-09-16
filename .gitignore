@@ -3,3 +3,4 @@ dist
 gen
 app.log
 node_modules
+.db

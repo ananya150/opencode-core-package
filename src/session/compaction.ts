@@ -1,4 +1,5 @@
-import { generateText, type ModelMessage } from "ai"
+import { generateText, type ModelMessage, wrapLanguageModel } from "ai"
+import { loggerMiddleware } from "../llm-usage"
 import { Session } from "."
 import { Identifier } from "../id"
 import { Instance } from "../project/instance"
@@ -74,7 +75,10 @@ export namespace SessionCompaction {
     })) as MessageV2.Assistant
     const generated = await generateText({
       maxRetries: 10,
-      model: model.language,
+      model: wrapLanguageModel({
+        model: model.language,
+        middleware: [loggerMiddleware]
+      }),
       messages: [
         ...system.map(
           (x): ModelMessage => ({

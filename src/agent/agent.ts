@@ -2,7 +2,8 @@ import "zod-openapi/extend"
 import { Config } from "../config"
 import { z } from "zod"
 import { Provider } from "../provider/provider"
-import { generateObject, type ModelMessage } from "ai"
+import { generateObject, type ModelMessage, wrapLanguageModel } from "ai"
+import { loggerMiddleware } from "../llm-usage"
 import PROMPT_GENERATE from "./generate.txt"
 import { SystemPrompt } from "../session/system"
 import { Instance } from "../project/instance"
@@ -165,7 +166,10 @@ export namespace Agent {
           content: `Create an agent configuration based on this request: \"${input.description}\".\n\nIMPORTANT: The following identifiers already exist and must NOT be used: ${existing.map((i) => i.name).join(", ")}\n  Return ONLY the JSON object, no other text, do not wrap in backticks`,
         },
       ],
-      model: model.language,
+      model: wrapLanguageModel({
+        model:model.language,
+        middleware: [loggerMiddleware]
+      }) ,
       schema: z.object({
         identifier: z.string(),
         whenToUse: z.string(),

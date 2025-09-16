@@ -26,6 +26,7 @@ import { Instance } from "../project/instance"
 import { Bus } from "../bus"
 import { ProviderTransform } from "../provider/transform"
 import { SystemPrompt } from "./system"
+import { loggerMiddleware } from "../llm-usage"
 
 import PROMPT_PLAN from "../session/prompt/plan.txt"
 import BUILD_SWITCH from "../session/prompt/build-switch.txt"
@@ -289,6 +290,7 @@ export namespace SessionPrompt {
                 return args.params
               },
             },
+            loggerMiddleware
           ],
         }),
       })
@@ -1497,7 +1499,10 @@ export namespace SessionPrompt {
           },
         ]),
       ],
-      model: small.language,
+      model: wrapLanguageModel({
+        model: small.language,
+        middleware: [loggerMiddleware],
+      }),
     })
       .then((result) => {
         if (result.text)
